@@ -851,3 +851,14 @@ class HudCanvas(QWidget):
         else:
             _r_head = min(W * 0.46, _band_h / 2.0)
             _head_cy = _band_t + _band_h / 2.0
+
+        # ── 1. Futuristic Cinematic JARVIS Command-Center Background ────────
+        if self._bg_renderer is not None:
+            self._bg_renderer.paint(p, W, H, cx, _head_cy, _r_head, amp=self._amp_disp)
+        else:
+            p.fillRect(self.rect(), qcol(C.BG))
+            _gkey = (W, H, C.PRI_GHO)
+            if self._grid_cache is None or self._grid_key != _gkey:
+                self._grid_cache = self._make_grid(W, H)
+                self._grid_key   = _gkey
+            p.drawPixmap(0, 0, self._grid_cache)
