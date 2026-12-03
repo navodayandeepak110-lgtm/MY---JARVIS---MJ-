@@ -955,3 +955,24 @@ class MetricBar(QWidget):
         self._value = v
         self._text  = text
         self.update()
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        if not p.isActive():
+            return
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        W, H = self.width(), self.height()
+
+        p.setBrush(QBrush(qcol(C.PANEL2)))
+        p.setPen(QPen(qcol(C.BORDER_A), 1))
+        p.drawRoundedRect(QRectF(1, 1, W - 2, H - 2), 4, 4)
+
+        bar_h   = 4
+        bar_y   = H - bar_h - 5
+        bar_w   = W - 12
+        bar_x   = 6
+        fill_w  = int(bar_w * self._value / 100)
+
+        p.setBrush(QBrush(qcol(C.BAR_BG)))
+        p.setPen(Qt.PenStyle.NoPen)
+        p.drawRoundedRect(QRectF(bar_x, bar_y, bar_w, bar_h), 2, 2)
