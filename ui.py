@@ -934,3 +934,24 @@ class HudCanvas(QWidget):
                 else:
                     cl = qcol(C.BORDER_B)
             p.fillRect(QRectF(wx0 + i * bw, wy + 20 - hgt, bw - 1, hgt), cl)
+
+        p.end()   # end deterministically so the backing store never flushes an active painter
+
+class MetricBar(QWidget):
+
+    def __init__(self, label: str, color: str = C.PRI, parent=None):
+        super().__init__(parent)
+        self._label = label
+        self._color = color
+        self._value = 0.0       # 0–100
+        self._text  = "--"
+        self.setFixedHeight(38)
+        self.setMinimumWidth(80)
+
+    def set_value(self, pct: float, text: str):
+        v = max(0.0, min(100.0, pct))
+        if v == self._value and text == self._text:
+            return          # unchanged — skip the repaint
+        self._value = v
+        self._text  = text
+        self.update()
