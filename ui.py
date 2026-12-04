@@ -1062,3 +1062,34 @@ class LogWidget(QTextEdit):
         elif "err" in tl:                                        self._tag = "err"
         else:                                                    self._tag = "sys"
         self._tmr.start(6)
+    def _step(self):
+        if self._pos < len(self._text):
+            ch  = self._text[self._pos]
+            cur = self.textCursor()
+            fmt = cur.charFormat()
+            col = {
+                "you":  qcol(C.WHITE),
+                "ai":   qcol(C.PRI),
+                "err":  qcol(C.RED),
+                "file": qcol(C.GREEN),
+                # SYS lines are the bulk of the log. Amber fought the cyan HUD
+                # and, being a fixed status colour rather than a hue-linked one,
+                # stayed amber even after the accent picker retinted everything
+                # else. TEXT_MED follows the theme and drops the contrast to a
+                # level you can read past.
+                "sys":  qcol(C.TEXT_MED),
+            }.get(self._tag, qcol(C.TEXT))
+            fmt.setForeground(QBrush(col))
+            cur.movePosition(cur.MoveOperation.End)
+            cur.insertText(ch, fmt)
+            self.setTextCursor(cur)
+            self.ensureCursorVisible()
+            self._pos += 1
+        else:
+            self._tmr.stop()
+            cur = self.textCursor()
+            cur.movePosition(cur.MoveOperation.End)
+            cur.insertText("\n")
+            self.setTextCursor(cur)
+            self.ensureCursorVisible()
+            QTimer.singleShot(20, self._next)
