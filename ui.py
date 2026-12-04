@@ -997,3 +997,6 @@ class MetricBar(QWidget):
         p.drawText(QRectF(0, 4, W - 6, 16), Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter, self._text)
 
         p.end()
+
+class LogWidget(QTextEdit):
+    _sig = pyqtSignal(str)
