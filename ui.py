@@ -1000,3 +1000,11 @@ class MetricBar(QWidget):
 
 class LogWidget(QTextEdit):
     _sig = pyqtSignal(str)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setReadOnly(True)
+        # Cap scrollback so an hours-long session can't grow the document
+        # without bound — keeps memory flat and every insert cheap. Oldest
+        # lines drop off the top automatically.
+        self.document().setMaximumBlockCount(600)
