@@ -1157,3 +1157,36 @@ class FileDropZone(QWidget):
             return
         self._dash_offset = (self._dash_offset + 0.8) % 20
         self._canvas.update()
+
+    def dragEnterEvent(self, e: QDragEnterEvent):
+        if e.mimeData().hasUrls():
+            e.acceptProposedAction()
+            self._drag_over = True; self._canvas.update()
+
+    def dragLeaveEvent(self, e):
+        self._drag_over = False; self._canvas.update()
+
+    def dropEvent(self, e: QDropEvent):
+        self._drag_over = False
+        urls = e.mimeData().urls()
+        if urls:
+            path = urls[0].toLocalFile()
+            if Path(path).is_file():
+                self._set_file(path)
+        self._canvas.update()
+
+    def mousePressEvent(self, e):
+        if e.button() == Qt.MouseButton.LeftButton:
+            self._browse()
+
+    def enterEvent(self, e):
+        self._hovering = True; self._canvas.update()
+
+    def leaveEvent(self, e):
+        self._hovering = False; self._canvas.update()
+
+    def current_file(self) -> str | None:
+        return self._current_file
+
+    def clear_file(self):
+        self._current_file = None; self._canvas.update()
