@@ -1147,3 +1147,13 @@ class FileDropZone(QWidget):
         layout.setSpacing(0)
         self._canvas = _DropCanvas(self)
         layout.addWidget(self._canvas)
+
+    def _animate(self):
+        # The marching-ants dashed border is only meaningful while the user is
+        # hovering or dragging a file over the zone. When idle, skip the repaint
+        # entirely instead of redrawing the whole zone 25×/s forever — that idle
+        # repaint held the GIL and stole time from the audio/response threads.
+        if not (self._hovering or self._drag_over):
+            return
+        self._dash_offset = (self._dash_offset + 0.8) % 20
+        self._canvas.update()
