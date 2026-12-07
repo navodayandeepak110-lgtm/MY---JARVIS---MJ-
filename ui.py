@@ -1211,3 +1211,38 @@ class FileDropZone(QWidget):
         self._canvas.update()
         self.file_selected.emit(path)
 
+
+class _DropCanvas(QWidget):
+    def __init__(self, zone: FileDropZone):
+        super().__init__(zone)
+        self._z = zone
+
+    def paintEvent(self, _):
+        p = QPainter(self)
+        if not p.isActive():
+            return
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        z    = self._z
+        W, H = self.width(), self.height()
+        pad  = 6
+        rect = QRectF(pad, pad, W - pad * 2, H - pad * 2)
+
+        bg_col = qcol("#001a24" if z._drag_over else ("#001218" if z._hovering else C.PANEL))
+        p.setBrush(QBrush(bg_col)); p.setPen(Qt.PenStyle.NoPen)
+        p.drawRoundedRect(rect, 6, 6)
+
+        if z._current_file:   border_col = qcol(C.GREEN, 200)
+        elif z._drag_over:    border_col = qcol(C.PRI, 230)
+        elif z._hovering:     border_col = qcol(C.BORDER_B, 200)
+        else:                 border_col = qcol(C.BORDER, 160)
+
+        pen = QPen(border_col, 1.5, Qt.PenStyle.DashLine)
+        pen.setDashOffset(z._dash_offset)
+        p.setPen(pen); p.setBrush(Qt.BrushStyle.NoBrush)
+        p.drawRoundedRect(rect, 6, 6)
+
+        if z._current_file:   self._paint_file(p, W, H)
+        elif z._drag_over:    self._paint_drag_over(p, W, H)
+        else:                 self._paint_idle(p, W, H, z._hovering)
+
+        p.end()
