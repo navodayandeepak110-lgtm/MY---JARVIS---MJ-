@@ -1246,3 +1246,20 @@ class _DropCanvas(QWidget):
         else:                 self._paint_idle(p, W, H, z._hovering)
 
         p.end()
+
+    def _paint_idle(self, p, W, H, hover):
+        cx, cy = W / 2, H / 2
+        col = qcol(C.PRI_DIM if not hover else C.PRI)
+        p.setPen(QPen(col, 2)); p.setBrush(Qt.BrushStyle.NoBrush)
+        p.drawLine(QPointF(cx, cy - 14), QPointF(cx, cy + 4))
+        p.drawLine(QPointF(cx - 8, cy - 6), QPointF(cx, cy - 14))
+        p.drawLine(QPointF(cx + 8, cy - 6), QPointF(cx, cy - 14))
+        p.drawLine(QPointF(cx - 14, cy + 4), QPointF(cx + 14, cy + 4))
+        p.setFont(QFont("Courier New", 8))
+        p.setPen(QPen(qcol(C.PRI_DIM if not hover else C.TEXT), 1))
+        p.drawText(QRectF(0, cy + 8, W, 16), Qt.AlignmentFlag.AlignCenter,
+                   "Drop file here  or  Click to Browse")
+        p.setFont(QFont("Courier New", 7))
+        p.setPen(QPen(qcol("#1a4a5a"), 1))
+        p.drawText(QRectF(0, cy + 24, W, 14), Qt.AlignmentFlag.AlignCenter,
+                   "Images · Video · Audio · PDF · Docs · Code · Data")
