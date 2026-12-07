@@ -1272,3 +1272,24 @@ class _DropCanvas(QWidget):
         p.setFont(QFont("Courier New", 8, QFont.Weight.Bold))
         p.setPen(QPen(qcol(C.PRI), 1))
         p.drawText(QRectF(0, cy + 12, W, 16), Qt.AlignmentFlag.AlignCenter, "Release to load")
+
+    def _paint_file(self, p, W, H):
+        path = Path(self._z._current_file)
+        cat  = _file_category(path)
+        icon, icon_col = _FILE_ICONS.get(cat, _FILE_ICONS["unknown"])
+        size_str = _fmt_size(path.stat().st_size)
+        ext_str  = path.suffix.upper().lstrip(".") or "FILE"
+
+        block_x, block_w = 10, 60
+        p.setFont(QFont("Segoe UI Emoji", 22) if _OS == "Windows" else QFont("Arial", 22))
+        p.setPen(QPen(qcol(icon_col), 1))
+        p.drawText(QRectF(block_x, 0, block_w, H), Qt.AlignmentFlag.AlignCenter, icon)
+
+        tx = block_x + block_w + 6
+        tw = W - tx - 38
+
+        p.setFont(QFont("Courier New", 8, QFont.Weight.Bold))
+        p.setPen(QPen(qcol(C.WHITE), 1))
+        name = path.name if len(path.name) <= 34 else path.name[:31] + "..."
+        p.drawText(QRectF(tx, H * 0.18, tw, 16),
+                   Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, name)
