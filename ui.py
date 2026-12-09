@@ -1385,3 +1385,17 @@ class _CameraPreview(QWidget):
         self.raise_()
         self._timer.start(6_000)   # auto-dismiss after 6 s
 
+
+class SetupOverlay(QWidget):
+    done = pyqtSignal(str, str)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        self.setStyleSheet(f"""
+            SetupOverlay {{
+                background: rgba(0, 6, 10, 245);
+                border: 1px solid {C.BORDER_B};
+                border-radius: 6px;
+            }}
+        """)
