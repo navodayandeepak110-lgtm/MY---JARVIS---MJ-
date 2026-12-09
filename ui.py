@@ -1367,3 +1367,21 @@ class _CameraPreview(QWidget):
         self._timer.timeout.connect(self.hide)
 
         self.hide()
+
+    def show_frame(self, img_bytes: bytes) -> None:
+        px = QPixmap()
+        px.loadFromData(img_bytes)
+        if not px.isNull():
+            max_w = self._W - 12
+            scaled = px.scaled(
+                max_w, 160,
+                Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation,
+            )
+            self._img_lbl.setPixmap(scaled)
+            self._img_lbl.setFixedSize(scaled.width(), scaled.height())
+            self.adjustSize()
+        self.show()
+        self.raise_()
+        self._timer.start(6_000)   # auto-dismiss after 6 s
+
