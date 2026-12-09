@@ -1293,3 +1293,16 @@ class _DropCanvas(QWidget):
         name = path.name if len(path.name) <= 34 else path.name[:31] + "..."
         p.drawText(QRectF(tx, H * 0.18, tw, 16),
                    Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, name)
+
+        p.setFont(QFont("Courier New", 7))
+        p.setPen(QPen(qcol(C.TEXT_DIM), 1))
+        p.drawText(QRectF(tx, H * 0.18 + 18, tw, 14),
+                   Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter,
+                   f"{ext_str}  ·  {size_str}")
+
+        p.setFont(QFont("Courier New", 6))
+        p.setPen(QPen(qcol("#1e5c6a"), 1))
+        par = str(path.parent)
+        if len(par) > 42: par = "…" + par[-41:]
+        p.drawText(QRectF(tx, H * 0.18 + 34, tw, 12),
+                   Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, par)
