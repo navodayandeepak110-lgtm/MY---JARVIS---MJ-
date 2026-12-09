@@ -1306,3 +1306,15 @@ class _DropCanvas(QWidget):
         if len(par) > 42: par = "…" + par[-41:]
         p.drawText(QRectF(tx, H * 0.18 + 34, tw, 12),
                    Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter, par)
+
+        p.setFont(QFont("Courier New", 9, QFont.Weight.Bold))
+        p.setPen(QPen(qcol(C.RED, 180), 1))
+        p.drawText(QRectF(W - 34, 0, 28, H), Qt.AlignmentFlag.AlignCenter, "✕")
+
+    def mousePressEvent(self, e):
+        z = self._z
+        if z._current_file and e.pos().x() > self.width() - 34:
+            z.clear_file()
+        else:
+            z.mousePressEvent(e)
+
