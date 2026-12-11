@@ -1442,3 +1442,27 @@ class SetupOverlay(QWidget):
         """)
         layout.addWidget(self._key_input)
         layout.addSpacing(12)
+
+        sep2 = QFrame(); sep2.setFrameShape(QFrame.Shape.HLine)
+        sep2.setStyleSheet(f"color: {C.BORDER};"); layout.addWidget(sep2)
+        layout.addSpacing(4)
+
+        layout.addWidget(_lbl("OPERATING SYSTEM", 8, color=C.TEXT_DIM,
+                               align=Qt.AlignmentFlag.AlignLeft))
+        det_name = {"windows": "Windows", "mac": "macOS", "linux": "Linux"}[detected]
+        layout.addWidget(_lbl(f"Auto-detected: {det_name}", 8, color=C.ACC2,
+                               align=Qt.AlignmentFlag.AlignLeft))
+
+        os_row = QHBoxLayout(); os_row.setSpacing(6)
+        self._os_btns: dict[str, QPushButton] = {}
+        for key, label in [("windows","⊞  Windows"),("mac","  macOS"),("linux","🐧  Linux")]:
+            btn = QPushButton(label)
+            btn.setFont(QFont("Courier New", 9, QFont.Weight.Bold))
+            btn.setFixedHeight(32)
+            btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            btn.clicked.connect(lambda _, k=key: self._sel(k))
+            os_row.addWidget(btn)
+            self._os_btns[key] = btn
+        layout.addLayout(os_row)
+        self._sel(detected)
+        layout.addSpacing(12)
