@@ -1399,3 +1399,12 @@ class SetupOverlay(QWidget):
                 border-radius: 6px;
             }}
         """)
+
+        detected = {"darwin": "mac", "windows": "windows"}.get(
+            _OS.lower(), "linux"
+        )
+        self._sel_os = detected
+
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(30, 22, 30, 22)
+        layout.setSpacing(8)
