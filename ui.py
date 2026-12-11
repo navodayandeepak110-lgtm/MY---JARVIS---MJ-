@@ -1466,3 +1466,19 @@ class SetupOverlay(QWidget):
         layout.addLayout(os_row)
         self._sel(detected)
         layout.addSpacing(12)
+
+        init_btn = QPushButton("▸  INITIALISE SYSTEMS")
+        init_btn.setFont(QFont("Courier New", 10, QFont.Weight.Bold))
+        init_btn.setFixedHeight(36)
+        init_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        init_btn.setStyleSheet(f"""
+            QPushButton {{
+                background: transparent; color: {C.PRI};
+                border: 1px solid {C.PRI_DIM}; border-radius: 3px;
+            }}
+            QPushButton:hover {{
+                background: {C.PRI_GHO}; border: 1px solid {C.PRI};
+            }}
+        """)
+        init_btn.clicked.connect(self._submit)
+        layout.addWidget(init_btn)
