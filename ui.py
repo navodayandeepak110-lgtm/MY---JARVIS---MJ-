@@ -1544,3 +1544,15 @@ class HueWheel(QWidget):
         if c.isValid() and c.hsvHueF() >= 0:
             self._hue = c.hsvHueF()
             self.update()
+
+    # ── geometry helpers ─────────────────────────────────────────────────────
+    def _ring_rect(self) -> QRectF:
+        m = self._RING / 2 + 3
+        return QRectF(self.rect()).adjusted(m, m, -m, -m)
+
+    def _hue_from_pos(self, pos: QPointF) -> float:
+        c  = QRectF(self.rect()).center()
+        dx = pos.x() - c.x()
+        dy = c.y() - pos.y()          # screen y goes down — flip to math axis
+        ang = math.atan2(dy, dx)      # [-π, π], counter-clockwise
+        return (ang / (2 * math.pi)) % 1.0
