@@ -1513,3 +1513,34 @@ class SetupOverlay(QWidget):
             )
             return
         self.done.emit(key, self._sel_os)
+
+
+class HueWheel(QWidget):
+    """
+    Circular colour picker. The user drags the handle (small white circle)
+    around the wheel to choose from ALL hues. The filled circle in the centre
+    is a live preview of the selected colour.
+    """
+
+    hue_picked    = pyqtSignal(str)   # while dragging (live)
+    hue_committed = pyqtSignal(str)   # when the handle is released
+
+    _RING = 16   # ring thickness (px)
+
+    def __init__(self, initial_hex: str = DEFAULT_UI_COLOR, parent=None):
+        super().__init__(parent)
+        self.setFixedSize(148, 148)
+        self.setCursor(Qt.CursorShape.PointingHandCursor)
+        self._hue  = 0.53
+        self._drag = False
+        self.set_color(initial_hex)
+
+    # ── API ──────────────────────────────────────────────────────────────────
+    def color(self) -> str:
+        return QColor.fromHsvF(self._hue, 1.0, 1.0).name()
+
+    def set_color(self, hex_str: str):
+        c = QColor((hex_str or "").strip())
+        if c.isValid() and c.hsvHueF() >= 0:
+            self._hue = c.hsvHueF()
+            self.update()
