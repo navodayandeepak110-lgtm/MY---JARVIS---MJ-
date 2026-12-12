@@ -1482,3 +1482,34 @@ class SetupOverlay(QWidget):
         """)
         init_btn.clicked.connect(self._submit)
         layout.addWidget(init_btn)
+
+    def _sel(self, key: str):
+        self._sel_os = key
+        pal = {"windows":(C.PRI,"#001a22"),"mac":(C.ACC2,"#1a1400"),"linux":(C.GREEN,"#001a0d")}
+        for k, btn in self._os_btns.items():
+            if k == key:
+                fg, bg = pal[k]
+                btn.setStyleSheet(f"""
+                    QPushButton {{
+                        background: {fg}; color: {bg};
+                        border: none; border-radius: 3px; font-weight: bold;
+                    }}
+                """)
+            else:
+                btn.setStyleSheet(f"""
+                    QPushButton {{
+                        background: #000d12; color: {C.TEXT_DIM};
+                        border: 1px solid {C.BORDER}; border-radius: 3px;
+                    }}
+                    QPushButton:hover {{ color: {C.TEXT}; border: 1px solid {C.BORDER_B}; }}
+                """)
+
+    def _submit(self):
+        key = self._key_input.text().strip()
+        if not key:
+            self._key_input.setStyleSheet(
+                self._key_input.styleSheet() +
+                f" QLineEdit {{ border: 1px solid {C.RED}; }}"
+            )
+            return
+        self.done.emit(key, self._sel_os)
