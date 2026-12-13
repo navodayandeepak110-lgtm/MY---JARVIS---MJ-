@@ -1608,3 +1608,24 @@ class HueWheel(QWidget):
             self._drag = False
             self.hue_committed.emit(self.color())
 
+
+class CustomizeOverlay(QWidget):
+    """Floating overlay — change assistant name, user name, UI colour and voice."""
+
+    saved = pyqtSignal(str, str, str, str)   # assistant_name, user_name, ui_color, voice
+    _OW, _OH = 400, 588
+
+    def __init__(self, assistant_name="JARVIS", user_name="",
+                 ui_color=DEFAULT_UI_COLOR, voice="", parent=None):
+        super().__init__(parent)
+        self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
+        self.setStyleSheet(f"""
+            CustomizeOverlay {{
+                background: rgba(0, 6, 10, 245);
+                border: 1px solid {C.BORDER_B};
+                border-radius: 6px;
+            }}
+        """)
+        lay = QVBoxLayout(self)
+        lay.setContentsMargins(24, 18, 24, 18)
+        lay.setSpacing(8)
