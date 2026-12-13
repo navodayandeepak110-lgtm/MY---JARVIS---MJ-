@@ -1596,3 +1596,15 @@ class HueWheel(QWidget):
         self._hue  = self._hue_from_pos(e.position())
         self.update()
         self.hue_picked.emit(self.color())
+
+    def mouseMoveEvent(self, e):
+        if self._drag:
+            self._hue = self._hue_from_pos(e.position())
+            self.update()
+            self.hue_picked.emit(self.color())
+
+    def mouseReleaseEvent(self, e):
+        if self._drag:
+            self._drag = False
+            self.hue_committed.emit(self.color())
+
