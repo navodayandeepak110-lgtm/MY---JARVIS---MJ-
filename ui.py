@@ -1708,3 +1708,7 @@ class CustomizeOverlay(QWidget):
         df_btn.clicked.connect(lambda: self._set_color(DEFAULT_UI_COLOR))
         clr_hdr.addWidget(df_btn)
         lay.addLayout(clr_hdr)
+
+        self._initial_color = (ui_color or DEFAULT_UI_COLOR).strip().lower()
+        self._sel_color     = self._initial_color
+        self.on_preview     = None   # callable(hex) — live preview; MainWindow wires it
