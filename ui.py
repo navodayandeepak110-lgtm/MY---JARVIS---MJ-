@@ -1813,3 +1813,16 @@ class CustomizeOverlay(QWidget):
             except ValueError:
                 return
             self._set_color(t, update_wheel=True, preview=True)
+
+    def _cancel(self):
+        # If a preview was applied, revert to the colour from launch
+        if self.on_preview and self._sel_color != self._initial_color:
+            self.on_preview(self._initial_color)
+        self.hide()
+
+    def _save(self):
+        name = self._name_input.text().strip() or "JARVIS"
+        user = self._user_input.text().strip()
+        self.saved.emit(name, user, self._sel_color or DEFAULT_UI_COLOR, self._sel_voice)
+        self.hide()
+
