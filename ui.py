@@ -1880,3 +1880,14 @@ class PluginManagerOverlay(QWidget):
         close_btn.clicked.connect(self.hide)
         lay.addWidget(close_btn)
         self.adjustSize()
+
+    def _build_row(self, p: dict) -> QHBoxLayout:
+        row = QHBoxLayout(); row.setSpacing(6)
+
+        label_text = p["name"] if p["valid"] else f"{p['name']}  (⚠ {p['file']})"
+        lbl = QLabel(label_text)
+        lbl.setFont(QFont("Courier New", 8))
+        lbl.setStyleSheet(f"color: {C.TEXT if p['valid'] else C.TEXT_DIM}; background: transparent;")
+        lbl.setToolTip(p["description"] if p["valid"] else p["error"])
+        lbl.setWordWrap(False)
+        row.addWidget(lbl, stretch=1)
