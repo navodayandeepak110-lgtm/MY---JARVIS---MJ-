@@ -1793,3 +1793,23 @@ class CustomizeOverlay(QWidget):
             self._wheel.set_color(self._sel_color)
         if preview and self.on_preview:
             self.on_preview(self._sel_color)
+
+    def _on_wheel_pick(self, hx: str):
+        # While dragging: update the hex box, don't apply the theme yet
+        self._sel_color = hx
+        self._hex_input.blockSignals(True)
+        self._hex_input.setText(hx)
+        self._hex_input.blockSignals(False)
+
+    def _on_wheel_commit(self, hx: str):
+        # Handle released → live-preview the whole interface
+        self._set_color(hx, update_wheel=False)
+
+    def _on_hex_edited(self, text: str):
+        t = text.strip().lower()
+        if t.startswith("#") and len(t) == 7:
+            try:
+                int(t[1:], 16)
+            except ValueError:
+                return
+            self._set_color(t, update_wheel=True, preview=True)
