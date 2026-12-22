@@ -1959,3 +1959,16 @@ class _HudOverlay(QWidget):
             p.update(self.geometry())
         super().closeEvent(e)
 
+
+class ConfirmBanner(_HudOverlay):
+    """The gate in front of an action that cannot be taken back.
+
+    The old confirmation was a tool parameter the model filled in itself, which
+    means it confirmed its own shutdown requests. This is the interface asking,
+    and the answer travels from a human finger to core/confirm.py without the
+    model in the loop. Nothing blocks while it is up: the assistant keeps
+    talking, so this costs no latency — unlike the old gate, which spent two
+    tool round trips on every power command."""
+
+    answered = pyqtSignal(bool)
+    _OW = 430
