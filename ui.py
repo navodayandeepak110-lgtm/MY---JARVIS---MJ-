@@ -1891,3 +1891,22 @@ class PluginManagerOverlay(QWidget):
         lbl.setToolTip(p["description"] if p["valid"] else p["error"])
         lbl.setWordWrap(False)
         row.addWidget(lbl, stretch=1)
+
+        btn = QPushButton()
+        btn.setFixedSize(72, 24)
+        btn.setFont(QFont("Courier New", 7, QFont.Weight.Bold))
+        if not p["valid"]:
+            btn.setText("BROKEN")
+            btn.setEnabled(False)
+            btn.setStyleSheet(f"""
+                QPushButton {{
+                    background: transparent; color: {C.TEXT_DIM};
+                    border: 1px solid {C.BORDER}; border-radius: 3px;
+                }}
+            """)
+        else:
+            btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            self._style_toggle(btn, p["enabled"])
+            btn.clicked.connect(lambda _, name=p["name"], b=btn: self._toggle(name, b))
+        row.addWidget(btn)
+        return row
