@@ -2039,3 +2039,19 @@ class ConfirmBanner(_HudOverlay):
         no.setDefault(True)
         no.setFocus()
 
+
+class AudioDeviceOverlay(_HudOverlay):
+    """Choose which microphone JARVIS listens to and which speakers it uses.
+
+    Both audio streams used to open with no `device=` at all, so they always
+    took the OS default — which on Windows moves by itself the moment a headset
+    is plugged in. 'JARVIS can't hear me' is usually 'JARVIS is listening to the
+    webcam'."""
+
+    picked = pyqtSignal()      # emitted after Apply, when something changed
+    _OW = 460
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        from core.audio_devices import list_devices, DEFAULT_LABEL
+        from memory.config_manager import get_input_device, get_output_device
