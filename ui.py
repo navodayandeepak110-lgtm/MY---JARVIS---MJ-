@@ -2086,3 +2086,9 @@ class AudioDeviceOverlay(_HudOverlay):
             f"QComboBox QAbstractItemView {{ background: #000d12; color: {C.TEXT}; "
             f"selection-background-color: {C.PRI_GHO}; border: 1px solid {C.BORDER}; }}"
         )
+
+        def _row(label: str, kind: str, current: str) -> QComboBox:
+            cap = QLabel(label)
+            cap.setFont(QFont("Courier New", 8))
+            cap.setStyleSheet(f"color: {C.TEXT_DIM}; background: transparent;")
+            lay.addWidget(cap)
