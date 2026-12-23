@@ -2033,3 +2033,9 @@ class ConfirmBanner(_HudOverlay):
         no.clicked.connect(lambda: self.answered.emit(False))
         row.addWidget(no)
         lay.addLayout(row)
+
+        # Default focus on CANCEL: if someone hits Enter without reading, the
+        # safe answer wins.
+        no.setDefault(True)
+        no.setFocus()
+
